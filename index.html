@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SN Tour & Travel — Antar Jemput Door-to-Door dari Banjar</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue: #1A4FD6;
+  --blue-dark: #0F35A0;
+  --blue-light: #3B6FFF;
+  --sky: #E8F0FF;
+  --orange: #FF6B2B;
+  --orange-light: #FF8C56;
+  --white: #FFFFFF;
+  --dark: #0A0F1E;
+  --dark2: #111827;
+  --gray: #6B7280;
+  --light: #F8FAFF;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26,79,214,0.1);
+  padding: 16px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--blue);
+  text-decoration: none;
+}
+.nav-logo .icon {
+  width: 36px; height: 36px;
+  background: var(--blue);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.nav-wa {
+  background: #25D366;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+}
+.nav-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+  padding-top: 70px;
+}
+.hero-bg-map {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(26,79,214,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(255,107,43,0.15) 0%, transparent 50%);
+}
+/* Road lines decoration */
+.road-lines {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0.06;
+}
+.road-lines::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: 30%;
+  width: 2px; height: 200%;
+  background: repeating-linear-gradient(to bottom, white 0px, white 40px, transparent 40px, transparent 80px);
+  transform: rotate(15deg);
+}
+.road-lines::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: 60%;
+  width: 2px; height: 200%;
+  background: repeating-linear-gradient(to bottom, white 0px, white 40px, transparent 40px, transparent 80px);
+  transform: rotate(15deg);
+}
+/* Dotted route animation */
+.route-dots {
+  position: absolute;
+  right: 0; top: 0; bottom: 0; width: 50%;
+  overflow: hidden;
+}
+.dot-path {
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--blue-light);
+  border-radius: 50%;
+  animation: moveDot 4s linear infinite;
+  opacity: 0;
+}
+.dot-path:nth-child(1) { left: 30%; top: 20%; animation-delay: 0s; }
+.dot-path:nth-child(2) { left: 50%; top: 40%; animation-delay: 1s; }
+.dot-path:nth-child(3) { left: 20%; top: 60%; animation-delay: 2s; }
+.dot-path:nth-child(4) { left: 70%; top: 30%; animation-delay: 1.5s; }
+.dot-path:nth-child(5) { left: 40%; top: 70%; animation-delay: 0.5s; }
+@keyframes moveDot {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  20% { opacity: 1; transform: translateY(-20px) scale(1); }
+  80% { opacity: 1; transform: translateY(-80px) scale(1); }
+  100% { opacity: 0; transform: translateY(-120px) scale(0.5); }
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  padding: 60px 5%;
+  max-width: 680px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,107,43,0.15);
+  border: 1px solid rgba(255,107,43,0.4);
+  color: var(--orange-light);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 50px;
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 800;
+  color: white;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+}
+.hero h1 .highlight {
+  color: var(--orange);
+  position: relative;
+}
+.hero h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 0; right: 0;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 2px;
+}
+.hero-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+  margin-bottom: 40px;
+  font-weight: 300;
+  max-width: 500px;
+  opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+}
+.hero-sub strong { color: white; font-weight: 600; }
+.hero-ctas {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+}
+.cta-main {
+  background: var(--orange);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 15px; font-weight: 700;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 32px rgba(255,107,43,0.4);
+  transition: all 0.3s;
+}
+.cta-main:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(255,107,43,0.5); }
+.cta-call {
+  background: rgba(255,255,255,0.08);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 15px; font-weight: 600;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.3s;
+}
+.cta-call:hover { background: rgba(255,255,255,0.15); }
+
+/* Hero van illustration */
+.hero-van {
+  position: absolute;
+  right: 5%; bottom: 80px;
+  font-size: 120px;
+  opacity: 0; animation: fadeUp 0.7s 1s forwards, float 4s 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(26,79,214,0.5));
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+.hero-scroll {
+  position: absolute; bottom: 32px; left: 5%;
+  display: flex; align-items: center; gap: 10px;
+  color: rgba(255,255,255,0.35);
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  opacity: 0; animation: fadeUp 0.7s 1.2s forwards;
+}
+.scroll-bar {
+  width: 32px; height: 1px; background: rgba(255,255,255,0.3);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== STATS STRIP ===== */
+.stats-strip {
+  background: var(--blue);
+  padding: 0 5%;
+}
+.stats-inner {
+  display: flex;
+  border-left: 1px solid rgba(255,255,255,0.1);
+}
+.stat-box {
+  flex: 1;
+  padding: 32px 40px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+.stat-box .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px; font-weight: 800;
+  color: white; line-height: 1;
+}
+.stat-box .label {
+  font-size: 13px; color: rgba(255,255,255,0.6);
+  margin-top: 6px; letter-spacing: 0.5px;
+}
+.stat-box .icon-s { font-size: 28px; margin-bottom: 8px; display: block; }
+
+/* ===== ROUTES ===== */
+.routes-section {
+  padding: 100px 5%;
+  background: var(--light);
+}
+.section-label {
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::before {
+  content: '';
+  width: 24px; height: 2px;
+  background: var(--orange);
+  display: inline-block;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 16px; color: var(--gray);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 56px; font-weight: 300;
+}
+
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.route-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  border: 2px solid transparent;
+  transition: all 0.35s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.route-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--blue), var(--blue-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.route-card:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 20px 50px rgba(26,79,214,0.12); }
+.route-card:hover::before { transform: scaleX(1); }
+.route-card.special { border-color: var(--orange); background: linear-gradient(135deg, #fff5f0, white); }
+.route-card.special::before { background: linear-gradient(to right, var(--orange), var(--orange-light)); transform: scaleX(1); }
+.route-badge {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 50px;
+  margin-bottom: 16px;
+}
+.route-from-to {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.route-city {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 16px;
+}
+.route-city.dest { color: var(--blue); }
+.route-arrow {
+  flex: 1;
+  display: flex; align-items: center;
+  gap: 4px;
+  color: var(--gray);
+}
+.route-arrow::before,
+.route-arrow::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+.route-arrow span { font-size: 14px; }
+.route-meta { display: none; }
+
+/* ===== WHY ===== */
+.why-section {
+  padding: 100px 5%;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+.why-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(26,79,214,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.why-left .section-label { color: var(--blue-light); }
+.why-left .section-title { color: white; }
+.why-left .section-desc { color: rgba(255,255,255,0.5); }
+.features-list {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.feature-item {
+  display: flex; gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+.feature-item:hover {
+  background: rgba(26,79,214,0.15);
+  border-color: rgba(26,79,214,0.4);
+  transform: translateX(4px);
+}
+.feature-icon {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.feature-icon.orange { background: linear-gradient(135deg, var(--orange), var(--orange-light)); }
+.feature-text h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 16px;
+  color: white; margin-bottom: 6px;
+}
+.feature-text p {
+  font-size: 14px; color: rgba(255,255,255,0.5);
+  line-height: 1.65;
+}
+
+/* How it works */
+.how-right { position: relative; }
+.how-steps {
+  display: flex; flex-direction: column; gap: 0;
+}
+.how-step {
+  display: flex; gap: 24px;
+  position: relative;
+  padding-bottom: 32px;
+}
+.how-step:last-child { padding-bottom: 0; }
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+}
+.step-num {
+  width: 48px; height: 48px;
+  background: var(--blue);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 18px;
+  color: white;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+  box-shadow: 0 0 0 6px rgba(26,79,214,0.15);
+}
+.step-line {
+  width: 2px;
+  flex: 1;
+  background: repeating-linear-gradient(to bottom, rgba(26,79,214,0.4) 0px, rgba(26,79,214,0.4) 8px, transparent 8px, transparent 16px);
+  margin-top: 8px;
+}
+.how-step:last-child .step-line { display: none; }
+.step-content { padding-top: 10px; }
+.step-content h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 17px;
+  color: white; margin-bottom: 6px;
+}
+.step-content p {
+  font-size: 14px; color: rgba(255,255,255,0.5);
+  line-height: 1.65;
+}
+
+/* ===== BOOKING CTA ===== */
+.booking-section {
+  padding: 100px 5%;
+  background: var(--light);
+}
+.booking-card {
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue), var(--blue-light));
+  border-radius: 24px;
+  padding: 64px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.booking-card::before {
+  content: '🚐';
+  position: absolute;
+  right: 280px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 120px;
+  opacity: 0.08;
+}
+.booking-card::after {
+  content: '';
+  position: absolute;
+  top: -60px; right: 200px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.booking-text h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 800;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.booking-text p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.booking-nums {
+  display: flex; flex-direction: column; gap: 16px;
+  position: relative; z-index: 1;
+}
+.wa-btn {
+  display: flex; align-items: center; gap: 14px;
+  background: #25D366;
+  color: white;
+  padding: 18px 28px;
+  border-radius: 14px;
+  font-size: 16px; font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  white-space: nowrap;
+}
+.wa-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+.wa-btn .wa-icon {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.wa-btn .wa-info { text-align: left; }
+.wa-btn .wa-label { font-size: 11px; opacity: 0.8; font-weight: 400; }
+.wa-btn .wa-num { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--dark2);
+  padding: 48px 5% 28px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+  margin-bottom: 28px;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  color: white;
+}
+.footer-logo span { color: var(--blue-light); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+.footer-contact { text-align: right; }
+.footer-contact a {
+  display: block; color: rgba(255,255,255,0.6);
+  font-size: 14px; text-decoration: none;
+  margin-bottom: 4px; transition: color 0.3s;
+}
+.footer-contact a:hover { color: var(--blue-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 24px;
+  text-align: center;
+  font-size: 13px; color: rgba(255,255,255,0.25);
+}
+
+/* FLOAT WA */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px;
+  z-index: 500;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+.wa-float-btn {
+  width: 60px; height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+  text-decoration: none;
+  animation: waPulse 2.5s infinite;
+  transition: transform 0.3s;
+}
+.wa-float-btn:hover { transform: scale(1.1); }
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 8px 28px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 8px 48px rgba(37,211,102,0.8), 0 0 0 12px rgba(37,211,102,0.1); }
+}
+.wa-tooltip {
+  background: var(--dark);
+  color: white;
+  font-size: 13px; font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.wa-float:hover .wa-tooltip { opacity: 1; }
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-van { display: none; }
+  .stats-inner { flex-wrap: wrap; }
+  .stat-box { min-width: 50%; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .routes-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; gap: 48px; }
+  .booking-card { grid-template-columns: 1fr; padding: 40px 28px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-contact { text-align: left; }
+  nav { padding: 14px 5%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="icon">🚐</div>
+    SN Tour & Travel
+  </a>
+  <a href="https://wa.me/6285559327581" class="nav-wa" target="_blank">
+    💬 Pesan Sekarang
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-map"></div>
+  <div class="road-lines"></div>
+  <div class="route-dots">
+    <div class="dot-path"></div>
+    <div class="dot-path"></div>
+    <div class="dot-path"></div>
+    <div class="dot-path"></div>
+    <div class="dot-path"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">😫 Capek Ribet? Ini Solusinya!</div>
+    <h1>Perjalanan <span class="highlight">Door-to-Door</span> dari Banjar</h1>
+    <p class="hero-sub">
+      Kami jemput Anda <strong>di depan pintu</strong> dan antar langsung ke tujuan.<br>
+      <strong>#AntiRibet</strong> — cocok untuk bisnis, liburan, dan mudik!
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/6285559327581?text=Halo%20SN%20Tour,%20saya%20mau%20pesan%20antar%20jemput" class="cta-main" target="_blank">
+        💬 WhatsApp Sekarang
+      </a>
+      <a href="tel:085559327581" class="cta-call">
+        📞 085559327581
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-van">🚐</div>
+
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-box">
+      <span class="icon-s">😊</span>
+      <div class="num">500+</div>
+      <div class="label">Penumpang Puas</div>
+    </div>
+    <div class="stat-box">
+      <span class="icon-s">🗺️</span>
+      <div class="num">7+</div>
+      <div class="label">Rute Tersedia</div>
+    </div>
+    <div class="stat-box">
+      <span class="icon-s">⭐</span>
+      <div class="num">8+</div>
+      <div class="label">Tahun Pengalaman</div>
+    </div>
+    <div class="stat-box">
+      <span class="icon-s">🕐</span>
+      <div class="num">24/7</div>
+      <div class="label">Siap Melayani</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROUTES -->
+<section class="routes-section">
+  <div class="section-label">Rute Populer</div>
+  <h2 class="section-title">Berangkat dari <span style="color:var(--blue)">Banjar</span> ke Mana Saja</h2>
+  <p class="section-desc">Layanan antar jemput door-to-door dengan armada nyaman dan pengemudi profesional. Pilih rute Anda!</p>
+
+  <div class="routes-grid">
+    <div class="route-card special reveal">
+      <div class="route-badge">✈ Paling Dicari</div>
+      <div class="route-from-to">
+        <div class="route-city">Banjar</div>
+        <div class="route-arrow"><span>→</span></div>
+        <div class="route-city dest">Bandara Soetta</div>
+      </div>
+      <div class="route-meta">
+        <span class="type">Door-to-Door</span>
+      </div>
+    </div>
+
+    <div class="route-card reveal">
+      <div class="route-from-to">
+        <div class="route-city">Banjar</div>
+        <div class="route-arrow"><span>→</span></div>
+        <div class="route-city dest">Jakarta</div>
+      </div>
+      <div class="route-meta">
+        <span class="type">Door-to-Door</span>
+      </div>
+    </div>
+
+    <div class="route-card reveal">
+      <div class="route-from-to">
+        <div class="route-city">Banjar</div>
+        <div class="route-arrow"><span>→</span></div>
+        <div class="route-city dest">Bandung</div>
+      </div>
+      <div class="route-meta">
+        <span class="type">Door-to-Door</span>
+      </div>
+    </div>
+
+    <div class="route-card reveal">
+      <div class="route-from-to">
+        <div class="route-city">Banjar</div>
+        <div class="route-arrow"><span>→</span></div>
+        <div class="route-city dest">Cikarang</div>
+      </div>
+      <div class="route-meta">
+        <span class="type">Door-to-Door</span>
+      </div>
+    </div>
+
+    <div class="route-card reveal">
+      <div class="route-from-to">
+        <div class="route-city">Banjar</div>
+        <div class="route-arrow"><span>→</span></div>
+        <div class="route-city dest">Tangerang</div>
+      </div>
+      <div class="route-meta">
+        <span class="type">Door-to-Door</span>
+      </div>
+    </div>
+
+    <div class="route-card reveal">
+      <div class="route-from-to">
+        <div class="route-city">Banjar</div>
+        <div class="route-arrow"><span>→</span></div>
+        <div class="route-city dest">Karawang</div>
+      </div>
+      <div class="route-meta">
+        <span class="type">Door-to-Door</span>
+      </div>
+    </div>
+
+    <div class="route-card reveal" style="grid-column: span 1;">
+      <div class="route-from-to">
+        <div class="route-city">Banjar</div>
+        <div class="route-arrow"><span>→</span></div>
+        <div class="route-city dest">Depok</div>
+      </div>
+      <div class="route-meta">
+        <span class="type">Door-to-Door</span>
+      </div>
+    </div>
+
+    <div class="route-card reveal" style="background: var(--sky); border-color: var(--blue); display:flex; align-items:center; justify-content:center; text-align:center; flex-direction:column; gap:8px; padding:28px;">
+      <div style="font-size:32px">🗺️</div>
+      <div style="font-family:'Syne',sans-serif; font-weight:700; font-size:16px; color:var(--blue);">Rute Lainnya?</div>
+      <div style="font-size:13px; color:var(--gray);">Hubungi kami untuk rute custom sesuai kebutuhan Anda</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY + HOW -->
+<section class="why-section">
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="section-label">Keunggulan Kami</div>
+      <h2 class="section-title" style="color:white;">Kenapa Pilih <br>SN Tour & Travel?</h2>
+      <p class="section-desc">Kami hadir untuk perjalanan Anda yang lebih mudah, nyaman, dan tanpa khawatir.</p>
+      <div class="features-list">
+        <div class="feature-item reveal">
+          <div class="feature-icon">🚪</div>
+          <div class="feature-text">
+            <h4>Door-to-Door Service</h4>
+            <p>Dijemput tepat di depan rumah/kantor dan diantar langsung ke lokasi tujuan tanpa perlu pindah kendaraan.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon orange">🛡️</div>
+          <div class="feature-text">
+            <h4>Nyaman & Aman</h4>
+            <p>Armada terawat dengan AC, bersih, dan driver profesional berpengalaman yang mengutamakan keselamatan.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">📅</div>
+          <div class="feature-text">
+            <h4>Jadwal Fleksibel</h4>
+            <p>Atur keberangkatan sesuai kebutuhan Anda — pagi, siang, malam, atau dini hari sekalipun.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-right">
+      <div class="section-label" style="color: rgba(255,255,255,0.4);">Cara Pemesanan</div>
+      <h2 class="section-title" style="color:white; margin-bottom:40px;">3 Langkah Mudah<br>Pesan Sekarang</h2>
+      <div class="how-steps">
+        <div class="how-step reveal">
+          <div class="step-left">
+            <div class="step-num">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <h4>Hubungi via WhatsApp</h4>
+            <p>Chat kami di 085559327581 atau 089517308214 untuk konfirmasi rute, jadwal, dan jumlah penumpang.</p>
+          </div>
+        </div>
+        <div class="how-step reveal">
+          <div class="step-left">
+            <div class="step-num">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <h4>Konfirmasi & Bayar</h4>
+            <p>Kami kirimkan detail perjalanan dan informasi pembayaran. Proses cepat dan mudah.</p>
+          </div>
+        </div>
+        <div class="how-step reveal">
+          <div class="step-left">
+            <div class="step-num">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <h4>Kami Jemput di Pintu Anda!</h4>
+            <p>Driver kami tiba tepat waktu. Duduk santai dan nikmati perjalanan nyaman sampai tujuan. ✅</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="booking-section">
+  <div class="booking-card reveal">
+    <div class="booking-text">
+      <h2>Jangan Tunda Lagi!<br>Pesan Sekarang 🚀</h2>
+      <p>Hubungi kami via WhatsApp dan dapatkan info lengkap harga, jadwal, serta ketersediaan armada. Respon cepat!</p>
+    </div>
+    <div class="booking-nums">
+      <a href="https://wa.me/6285559327581?text=Halo%20SN%20Tour,%20saya%20mau%20pesan%20antar%20jemput%20door-to-door" class="wa-btn" target="_blank">
+        <div class="wa-icon">💬</div>
+        <div class="wa-info">
+          <div class="wa-label">WhatsApp 1</div>
+          <div class="wa-num">0855-5932-7581</div>
+        </div>
+      </a>
+      <a href="https://wa.me/6289517308214?text=Halo%20SN%20Tour,%20saya%20mau%20pesan%20antar%20jemput%20door-to-door" class="wa-btn" target="_blank">
+        <div class="wa-icon">💬</div>
+        <div class="wa-info">
+          <div class="wa-label">WhatsApp 2</div>
+          <div class="wa-num">0895-1730-8214</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SN<span> Tour & Travel</span></div>
+      <div class="footer-tagline">Perjalanan Lancar, Hati Senang! 🚐</div>
+    </div>
+    <div class="footer-contact">
+      <a href="https://wa.me/6285559327581" target="_blank">💬 085559327581</a>
+      <a href="https://wa.me/6289517308214" target="_blank">💬 089517308214</a>
+      <a href="#">📍 Banjar, Jawa Barat</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2024 SN Tour & Travel · Layanan Antar Jemput Door-to-Door dari Banjar
+  </div>
+</footer>
+
+<!-- FLOAT WA -->
+<div class="wa-float">
+  <div class="wa-tooltip">Pesan via WhatsApp!</div>
+  <a href="https://wa.me/6285559327581?text=Halo%20SN%20Tour,%20saya%20mau%20pesan%20antar%20jemput" class="wa-float-btn" target="_blank">💬</a>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Route card click → WhatsApp
+  document.querySelectorAll('.route-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const dest = card.querySelector('.dest');
+      if (!dest) return;
+      const msg = encodeURIComponent(`Halo SN Tour, saya mau tanya tentang rute Banjar - ${dest.textContent}`);
+      window.open(`https://wa.me/6285559327581?text=${msg}`, '_blank');
+    });
+    card.style.cursor = 'pointer';
+  });
+</script>
+</body>
+</html>
